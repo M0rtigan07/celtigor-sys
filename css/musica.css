@@ -1,0 +1,21 @@
+/* CeltAmp */
+.amp { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px; gap: 4px; background: linear-gradient(160deg, #1b1f3a, #0a0d18); color: #d4f6ff; overflow: auto }
+.amp button, .amp select { background: #101a30; color: #d4f6ff }
+.amp .lcd { display: flex; gap: 8px; justify-content: space-between; background: #02140f; border: 1px solid #1f8f6a; border-radius: 6px; padding: 6px; font-family: Consolas, monospace; color: #57ffc0 }
+.amp .marquesina { flex: 1; overflow: hidden; white-space: nowrap }
+.amp .marquesina span { display: inline-block; padding-left: 100%; animation: marquesina 12s linear infinite }
+@keyframes marquesina { to { transform: translateX(-100%) } }
+.amp .visor { display: flex; gap: 8px; align-items: center; flex: none }
+.amp img { width: 84px; height: 84px; border-radius: 8px }
+.amp img[hidden] { display: none }
+.win .amp canvas { flex: 1; min-width: 0; height: 110px; background: #000; border-radius: 6px; cursor: pointer }
+.amp input[type=range] { accent-color: #00e5ff; flex: none }
+.amp label input { width: 80px; vertical-align: middle }
+.amp button.on { background: #00e5ff; color: #021018 }
+.amp .lista { flex: 1 0 110px; overflow: auto; background: #02050c; border-radius: 6px; padding: 4px }
+.amp .pista { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 3px; align-items: center }
+.amp .pista > button:first-child { text-align: left; background: none; border: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.amp .pista.activa > button:first-child { color: #57ffc0; font-weight: 700 }
+.amp a { color: #7ff3ff }
+.amp a[hidden] { display: none }
+@media (prefers-reduced-motion: reduce) { .amp .marquesina span { animation: none; padding-left: 0 } }

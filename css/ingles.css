@@ -1,0 +1,9 @@
+/* Profesor de inglés */
+.ing { flex: 1; min-height: 0; overflow: auto; padding: 8px; user-select: text }
+.frase { border-left: 2px solid var(--hot); padding: 4px 8px; margin-bottom: 8px }
+.frase.err { border-left-color: #ff4d77 }
+.ing .ok { color: #16a864; font-weight: 700 }
+.ing .ko { color: #ff4d77; font-weight: 700; text-decoration: underline }
+.nivel { border: 1px solid var(--hot); border-radius: 8px; padding: 8px; margin-bottom: 8px }
+.nivel progress { width: 100%; display: block }
+.nivel.cerrado { opacity: .55 }

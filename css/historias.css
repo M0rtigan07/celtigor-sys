@@ -1,0 +1,134 @@
+/* Historias ilustradas - retro 32 bits integrado con base.css */
+.win:has(.cuento) {
+  background: var(--paper);
+}
+
+.cuento {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  user-select: text;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.cuento .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+}
+
+.cuento h3 {
+  margin: 0;
+  padding-bottom: 6px;
+  font-family: 'Orbitron', 'Exo 2', Verdana, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--a);
+  border-bottom: 2px solid color-mix(in srgb, var(--a) 35%, transparent);
+}
+
+.cuento b {
+  color: var(--a);
+}
+
+.cuento textarea,
+.cuento select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hot);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.cuento textarea {
+  width: 100%;
+  flex: none;
+  margin-bottom: 4px;
+  resize: vertical;
+  font-family: 'Exo 2', Verdana, sans-serif;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.cuento textarea:focus,
+.cuento select:focus {
+  outline: none;
+  border-color: var(--b);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--b) 28%, transparent);
+}
+
+.cuento figure {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 8px;
+  background: color-mix(in srgb, var(--paper) 82%, var(--a) 18%);
+  border: 1px solid color-mix(in srgb, var(--a) 40%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px color-mix(in srgb, #000 28%, transparent);
+}
+
+/* Marco CRT/consola encima de la captura sin bloquear clics */
+.cuento figure::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  bottom: auto;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+.cuento figure::after { display: none }
+.cuento figure canvas,
+.cuento img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid var(--hot);
+  border-radius: 5px;
+  background: #0b102b;
+}
+
+.cuento figcaption {
+  margin: 10px 2px 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--hot);
+  line-height: 1.55;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.cuento button {
+  cursor: pointer;
+  border-radius: 6px;
+  border-color: var(--a);
+  transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.cuento button:hover {
+  background: var(--a);
+  color: #fff;
+}
+
+.cuento button:active {
+  transform: translateY(1px);
+}

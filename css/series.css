@@ -1,0 +1,6 @@
+/* Series (comparte la base de cine.css) */
+.series .celda { display: flex; flex-direction: column; gap: 4px }
+.series .celda .card { flex: 1 }
+.series .episodio { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: start; padding: 6px 0; border-bottom: 1px solid #00a8d044 }
+.series .episodio p { margin: 4px 0 }
+.series select { margin-bottom: 4px }

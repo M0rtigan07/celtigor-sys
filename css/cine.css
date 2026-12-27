@@ -1,0 +1,9 @@
+/* Cine */
+.cine { flex: 1; min-height: 0; overflow: auto; padding: 8px; user-select: text }
+.cine .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px }
+.cine .card { display: flex; flex-direction: column; gap: 2px; padding: 4px; text-align: center; height: auto }
+.cine img, .cine .sin { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: #0006 }
+.cine .sin { display: flex; align-items: center; justify-content: center; font-size: 32px }
+.cine .ficha { display: grid; grid-template-columns: minmax(100px, 170px) 1fr; gap: 12px; align-items: start; margin-top: 8px }
+.cine h3 { margin: 8px 0 4px }
+.win:has(.cine) { background: var(--paper) }

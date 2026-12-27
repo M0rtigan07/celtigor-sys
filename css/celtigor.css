@@ -1,0 +1,220 @@
+ :root {
+      --face: #e6f4fbee;
+      --paper: #fff;
+      --ink: #07202e;
+      --a: #0090b8;
+      --b: #7b4dff;
+      --hot: #00e5ff
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --face: #0b1626e8;
+        --paper: #050c16;
+        --ink: #d4f6ff;
+        --a: #00b8e6;
+        color-scheme: dark
+      }
+    }
+
+    body {
+      font-family: 'Exo 2', Verdana, sans-serif;
+      background: #02050c
+    }
+
+    .win {
+      border: 1px solid var(--hot);
+      border-radius: 2px 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 22px #00e5ff55
+    }
+
+    .tt {
+      background: linear-gradient(90deg, #071427, #1c1650);
+      font-family: Orbitron, sans-serif;
+      font-size: 12px;
+      color: #7ff3ff
+    }
+
+    .tt button {
+      background: none;
+      color: #7ff3ff;
+      border-color: #00e5ff66
+    }
+
+    button,
+    input,
+    select {
+      border-color: #00a8d088;
+      border-radius: 2px 8px
+    }
+
+    button:hover {
+      box-shadow: 0 0 8px var(--hot)
+    }
+
+    #task {
+      background: #030a16ee;
+      border-top: 1px solid var(--hot)
+    }
+
+    #task button {
+      background: #0c2038;
+      color: #bff8ff
+    }
+
+    #task #go {
+      background: var(--hot);
+      color: #021018
+    }
+
+    #icons .ic b {
+      filter: drop-shadow(0 0 8px var(--hot))
+    }
+
+    .menu {
+      border: 1px solid var(--hot);
+      border-radius: 2px 14px;
+      box-shadow: 0 0 18px #00e5ff55
+    }
+
+    .full {
+      background: radial-gradient(circle, #10244a, #02050c 70%);
+      font-family: Orbitron, sans-serif
+    }
+
+    .ai {
+      flex: 1;
+      overflow: auto;
+      padding: 8px;
+      white-space: pre-wrap;
+      user-select: text;
+      background: var(--paper)
+    }
+
+    .ai p {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      border-left: 2px solid var(--hot)
+    }
+
+    .ai p.me {
+      border-color: var(--b);
+      text-align: right;
+      border-left: 0;
+      border-right: 2px solid var(--b)
+    }
+
+    .win canvas.face {
+      display: block;
+      background: none;
+      height: min(300px, 36vh);
+      width: auto;
+      aspect-ratio: 1;
+      align-self: center;
+      flex: none
+    }
+
+    .ai {
+      min-height: 60px
+    }
+
+    .body>.bar {
+      flex: none
+    }
+
+    .bar input[placeholder] {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      padding: 7px
+    }
+
+    .win canvas.face {
+      height: min(300px, 30vh)
+    }
+
+    .body>.ai {
+      flex: 1 1 0;
+      min-height: 48px
+    }
+
+    .win {
+      backdrop-filter: none
+    }
+
+    input:not([type]),
+    input:not([type]):focus {
+      background: #fff;
+      color: #000;
+      -webkit-text-fill-color: #000;
+      caret-color: #000;
+      border: 2px solid #00e5ff;
+      user-select: text;
+      forced-color-adjust: none
+    }
+
+    input::placeholder {
+      color: #555;
+      -webkit-text-fill-color: #555
+    }
+
+    .stage {
+      position: relative;
+      flex: none;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 100%, #00e5ff55, transparent 60%), linear-gradient(#050314, #160a35);
+      border-bottom: 1px solid #ff2bd6
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      left: -40%;
+      right: -40%;
+      bottom: 0;
+      height: 55%;
+      background: linear-gradient(#ff2bd6aa 1px, transparent 1px) 0 0/100% 16px, linear-gradient(90deg, #00e5ff88 1px, transparent 1px) 50% 0/34px 100%;
+      transform: perspective(160px) rotateX(52deg);
+      transform-origin: bottom;
+      animation: floor .9s linear infinite
+    }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-image: linear-gradient(90deg, transparent, #00e5ff, transparent), linear-gradient(90deg, transparent, #ff2bd6, transparent), linear-gradient(90deg, transparent, #00e5ff, transparent), linear-gradient(#0000, #ff2bd6, #0000), linear-gradient(#0000, #00e5ff, #0000), linear-gradient(90deg, #ff2bd6 60%, #0000), linear-gradient(90deg, #0000, #00e5ff 40%);
+      background-size: 45% 1px, 35% 2px, 30% 1px, 1px 60%, 1px 45%, 22% 1px, 26% 1px;
+      background-position: 0 18%, 100% 34%, 20% 58%, 8% 30%, 92% 60%, 0 46%, 100% 14%;
+      animation: lines 4s ease-in-out infinite alternate
+    }
+
+    .stage canvas.face {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 7px #00e5ffaa)
+    }
+
+    @keyframes floor {
+      to {
+        background-position: 0 16px, 50% 0
+      }
+    }
+
+    @keyframes lines {
+      to {
+        background-position: 100% 18%, 0 34%, 85% 58%, 8% 80%, 92% 10%, 0 46%, 100% 14%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .stage::before,
+      .stage::after {
+        animation: none
+      }
+    }

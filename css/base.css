@@ -1,0 +1,293 @@
+:root {
+      --face: #ece8f4;
+      --paper: #fff;
+      --ink: #1d1730;
+      --a: #5b3fa0;
+      --b: #8a63d2;
+      --hot: #ff7a59;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --face: #332d44;
+        --paper: #1f1b2b;
+        --ink: #eeeaf8;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme=dark] {
+      --face: #332d44;
+      --paper: #1f1b2b;
+      --ink: #eeeaf8;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden
+    }
+
+    body {
+      font: 13px Verdana, Geneva, sans-serif;
+      color: var(--ink);
+      background: #2b1e4a;
+      user-select: none;
+      touch-action: manipulation
+    }
+
+    #desk {
+      position: relative;
+      height: calc(100% - 38px)
+    }
+
+    #icons {
+      display: flex;
+      flex-flow: column wrap;
+      align-content: flex-start;
+      height: 100%;
+      padding: 8px;
+      gap: 6px
+    }
+
+    .ic {
+      width: 84px;
+      text-align: center;
+      background: none;
+      border: 1px solid transparent;
+      color: inherit;
+      font: inherit;
+      cursor: default;
+      padding: 4px;
+      overflow-wrap: anywhere
+    }
+
+    .ic b {
+      display: block;
+      font-size: 30px;
+      font-weight: 400
+    }
+
+    #icons .ic {
+      color: #fff;
+      text-shadow: 0 1px 3px #000
+    }
+
+    .ic:focus {
+      background: #8a63d255;
+      border-color: var(--b)
+    }
+
+    .win {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      background: var(--face);
+      border: 3px solid var(--a);
+      border-radius: 10px 10px 3px 3px;
+      resize: both;
+      overflow: hidden;
+      min-width: 220px;
+      min-height: 130px;
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 4px 6px 18px #0007
+    }
+
+    .win.max {
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0;
+      resize: none
+    }
+
+    .tt {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 4px;
+      background: linear-gradient(var(--b), var(--a));
+      color: #fff;
+      font-weight: 700;
+      touch-action: none
+    }
+
+    .tt span {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .tt button {
+      width: 22px;
+      height: 22px;
+      padding: 0
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: var(--ink);
+      background: var(--face);
+      border: 1px solid #877ca5;
+      border-radius: 4px;
+      padding: 3px 8px
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--paper)
+    }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      min-height: 0
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      align-items: center
+    }
+
+    .files {
+      flex: 1;
+      background: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      padding: 6px;
+      overflow: auto
+    }
+
+    textarea {
+      flex: 1;
+      border: 0;
+      resize: none;
+      padding: 8px;
+      color: var(--ink);
+      font: 13px Consolas, monospace
+    }
+
+    #task {
+      display: flex;
+      height: 38px;
+      gap: 4px;
+      padding: 4px;
+      background: #1b1233;
+      color: #fff;
+      align-items: center
+    }
+
+    #task button {
+      background: var(--a);
+      color: #fff;
+      height: 30px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #task #go {
+      background: var(--hot);
+      color: #21100b;
+      font-weight: 700
+    }
+
+    #tabs {
+      flex: 1;
+      display: flex;
+      gap: 3px;
+      min-width: 0
+    }
+
+    #tabs button {
+      flex: 0 1 150px;
+      min-width: 0
+    }
+
+    .menu {
+      position: absolute;
+      z-index: 9999;
+      background: var(--face);
+      border: 2px solid var(--a);
+      border-radius: 6px;
+      padding: 4px;
+      min-width: 190px;
+      max-height: 90%;
+      overflow: auto
+    }
+
+    .menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      padding: 7px
+    }
+
+    .menu button:hover {
+      background: var(--a);
+      color: #fff
+    }
+
+    .full {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      background: #2b1e4a;
+      color: #fff;
+      text-align: center
+    }
+
+    canvas {
+      background: #fff;
+      touch-action: none;
+      max-width: 100%
+    }
+
+    .grid {
+      display: grid;
+      gap: 2px;
+      padding: 6px;
+      justify-content: center
+    }
+
+    .grid button {
+      height: 30px;
+      padding: 0;
+      font-weight: 700
+    }
+
+    .term {
+      flex: 1;
+      background: #0d0a18;
+      color: #d7ffd9;
+      font-family: Consolas, monospace;
+      padding: 6px;
+      overflow: auto;
+      white-space: pre-wrap;
+      user-select: text
+    }
