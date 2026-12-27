@@ -1,0 +1,6 @@
+/* Librojuego */
+.cuento > * { flex-shrink: 0 }
+.cuento .pagina-num { text-align: center; font: 700 18px Georgia, serif }
+.cuento .opcion { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px }
+.cuento .opcion small { align-self: flex-end; font-style: italic; opacity: .75 }
+.cuento .fin { text-align: center; font: 700 24px Georgia, serif; margin: 0 }

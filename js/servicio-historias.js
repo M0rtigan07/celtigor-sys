@@ -60,12 +60,23 @@ Repite el bloque ESCENA hasta tener exactamente ${total} escenas, con principio,
       throw Error('La IA no ha devuelto escenas. Prueba otra vez o elige otro modelo.');
     }
 
-    async function create() {
-      if (busy) return;
-      const cast = people.value.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 6).map((line, i) => {
+    const readCast = () => people.value.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 6).map((line, i) => {
         const [name, ...rest] = line.split(':'), text = rest.join(':').trim() || line;
         return { name: name.trim(), text, ...look(`${name} ${text}`, i) };
       });
+
+    const decisions = h('select', { ariaLabel: 'Longitud del librojuego' }, ...[[3, 'corto'], [5, 'medio'], [7, 'largo']].map(([n, t]) => new Option(`Libro ${t} (${n} decisiones)`, n)));
+    const gamebook = global.CeltigorLibrojuego.create({ h, view, ai, face, store, save, parse, sharp, places, back: () => form() });
+    function startBook() {
+      if (busy) return;
+      const cast = readCast();
+      if (!cast.length) { status.textContent = 'Describe al menos un personaje: el primero serás tú.'; return; }
+      gamebook.start({ cast, genre: genre.value, plot: plot.value.trim(), length: Number(decisions.value) }, status);
+    }
+
+    async function create() {
+      if (busy) return;
+      const cast = readCast();
       if (!cast.length) { status.textContent = 'Describe al menos un personaje.'; return; }
       busy = true; face.mood('pensando');
       let painter;
@@ -105,7 +116,9 @@ Repite el bloque ESCENA hasta tener exactamente ${total} escenas, con principio,
 
     function form() {
       face.stop();
-      view.replaceChildren(people, plot, h('div', { className: 'bar' }, genre, count, button('✨ Crear historia', create)), status,
+      view.replaceChildren(people, plot, h('div', { className: 'bar' }, genre, count, button('✨ Crear historia', create)),
+        h('div', { className: 'bar' }, decisions, button('📕 Librojuego: tú decides', startBook)), status,
+        ...(gamebook.shelf().length ? [h('b', { textContent: 'Tus librojuegos' }), ...gamebook.shelf()] : []),
         ...(saved().length ? [h('b', { textContent: 'Tus historias' })] : []),
         ...saved().map((s, i) => h('div', { className: 'bar' }, button('📖 ' + s.title, () => show(s)), button('✕', () => { saved().splice(i, 1); save(); form(); }))));
     }
