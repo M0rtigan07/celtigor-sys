@@ -1,0 +1,23 @@
+/* Modo ligero: sin efectos que obligan a repintar en cada fotograma */
+html.lite .stage::before, html.lite .stage::after { animation: none }
+html.lite .stage canvas.face { filter: none }
+html.lite .win { box-shadow: none !important }
+html.lite #icons .ic b { filter: none }
+
+/* Pantallas estrechas: ventanas a pantalla completa */
+@media (max-width: 700px) {
+  html, body { height: 100dvh }
+  .win { inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none; resize: none; border-radius: 0 }
+  #icons { flex-flow: row wrap; align-content: flex-start; overflow: auto }
+  .ic { width: 72px }
+  #tabs { overflow-x: auto }
+  #tabs button { flex: 0 0 auto; max-width: 110px }
+  #clock { display: none }
+  input, select, textarea { font-size: 16px !important } /* evita el zoom al escribir en iOS */
+  .hand { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 700px) {
+  .win { background: var(--paper) } /* sin transparencias: se veían los iconos detrás */
+  /* el botón 💾 pasa arriba a la derecha para no tapar lo que se escribe */
+  #celtigor-extra-wrap { left: auto !important; bottom: auto !important; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 40px); transform: none !important; flex-direction: row-reverse }
+}
